@@ -74,6 +74,11 @@
             font-size: 1.1rem; font-weight: normal; color: #fff;
             margin-bottom: 15px; font-style: italic;
         }
+        .divider-line {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin: 22px 0;
+        }
         input[type="text"], textarea {
             width: 100%; background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -254,40 +259,56 @@
             <div id="strangersFeed"></div>
         </section>
 
-        <!-- 4. YOUR DIARY (CLAIM NAME & WRITE) -->
+        <!-- 4. YOUR DIARY (CLAIM OR ENTER NAME & WRITE) -->
         <section id="yours" class="page-section">
             <div id="claimBox" class="studio-box">
-                <h3>step 1: claim your star name</h3>
+                <h3>claim a new star name</h3>
                 <p style="font-size:0.85rem; color:#777; margin-bottom:12px; font-style:italic;">
-                    once you claim a name, no one else can ever use it again.
+                    once you claim a name, no one else can claim it. your browser will remember you automatically.
                 </p>
-                <input type="text" id="claimNameInput" placeholder="enter a unique name...">
+                <input type="text" id="claimNameInput" placeholder="choose your unique star name...">
                 <div id="claimError" style="color:#d97777; font-size:0.85rem; margin-bottom:10px; font-style:italic;"></div>
                 <button type="button" class="action-btn" onclick="claimStarName()">claim name</button>
+
+                <hr class="divider-line">
+
+                <h3>already claimed your name? enter it here</h3>
+                <p style="font-size:0.85rem; color:#777; margin-bottom:12px; font-style:italic;">
+                    if you already claimed a name earlier or switched devices, enter your star name to open your diary.
+                </p>
+                <input type="text" id="enterNameInput" placeholder="enter your claimed star name...">
+                <div id="enterError" style="color:#d97777; font-size:0.85rem; margin-bottom:10px; font-style:italic;"></div>
+                <button type="button" class="action-btn" onclick="enterStarName()">open my diary</button>
             </div>
 
-            <div id="publicStudio" class="studio-box" style="display:none;">
-                <h3>writing as: <span id="activePenName" style="color:#bbb;"></span>
-                    <button type="button" class="action-btn small-btn" style="float:right;" onclick="switchUser()">switch / anonymous</button>
-                </h3>
-                <input type="text" id="pubTitle" placeholder="title of the thought">
-                <div class="row-inputs">
-                    <input type="text" id="pubFor" placeholder="for: (optional)">
-                    <input type="text" id="pubDate" placeholder="date (optional)">
-                </div>
-                <textarea id="pubText" rows="6" placeholder="pour your thoughts here..."></textarea>
-
-                <label class="tool-label">optional picture:</label>
-                <input type="file" id="pubPhoto" accept="image/*" style="font-size:0.85rem; color:#888; margin-bottom:12px;">
-
-                <label class="tool-label">optional mini doodle:</label>
-                <div class="doodle-wrap">
-                    <canvas id="pubCanvas" class="doodle-pad" width="500" height="180"></canvas>
-                    <div class="doodle-bar">
-                        <button type="button" class="action-btn small-btn" onclick="clearPad('pubCanvas')">clear doodle</button>
+            <div id="publicStudio" style="display:none;">
+                <div class="studio-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="margin:0;">your diary: <span id="activePenName" style="color:#fff;"></span></h3>
+                        <button type="button" class="action-btn small-btn" onclick="changeStarAccount()">change star name</button>
                     </div>
+                    <input type="text" id="pubTitle" placeholder="title of the thought">
+                    <div class="row-inputs">
+                        <input type="text" id="pubFor" placeholder="for: (optional)">
+                        <input type="text" id="pubDate" placeholder="date (optional)">
+                    </div>
+                    <textarea id="pubText" rows="6" placeholder="pour your thoughts here..."></textarea>
+
+                    <label class="tool-label">optional picture:</label>
+                    <input type="file" id="pubPhoto" accept="image/*" style="font-size:0.85rem; color:#888; margin-bottom:12px;">
+
+                    <label class="tool-label">optional mini doodle:</label>
+                    <div class="doodle-wrap">
+                        <canvas id="pubCanvas" class="doodle-pad" width="500" height="180"></canvas>
+                        <div class="doodle-bar">
+                            <button type="button" class="action-btn small-btn" onclick="clearPad('pubCanvas')">clear doodle</button>
+                        </div>
+                    </div>
+                    <button type="button" class="action-btn" onclick="publishPost('public')">post to diary</button>
                 </div>
-                <button type="button" class="action-btn" onclick="publishPost('public')">post to stranger's diary</button>
+
+                <div style="font-size:0.95rem; color:#888; font-style:italic; margin-bottom:15px;">your entries:</div>
+                <div id="myDiaryFeed"></div>
             </div>
         </section>
 
@@ -325,8 +346,27 @@
         </footer>
     </div>
 
-    <!-- Immediate UI + Starfield Script (runs independently of Firebase) -->
+    <!-- Immediate UI + Starfield + Saved Name Restore -->
     <script>
+        window.currentAuthor = "";
+
+        window.restoreStarSession = function() {
+            var saved = "";
+            try {
+                saved = localStorage.getItem('star_claimed_name') || "";
+            } catch (e) {}
+
+            if (saved) {
+                window.currentAuthor = saved;
+                document.getElementById('claimBox').style.display = 'none';
+                document.getElementById('publicStudio').style.display = 'block';
+                document.getElementById('activePenName').innerText = saved;
+            } else {
+                document.getElementById('claimBox').style.display = 'block';
+                document.getElementById('publicStudio').style.display = 'none';
+            }
+        };
+
         window.switchTab = function(tabId, btn) {
             document.querySelectorAll('.page-section').forEach(function(s) {
                 s.classList.remove('active');
@@ -338,6 +378,12 @@
             if (targetSection) targetSection.classList.add('active');
             if (btn) btn.classList.add('active');
 
+            if (tabId === 'yours') {
+                window.restoreStarSession();
+                if (window.currentAuthor && typeof window.loadMyDiary === 'function') {
+                    window.loadMyDiary(window.currentAuthor);
+                }
+            }
             if (tabId === 'ilosa' && typeof window.loadPosts === 'function') {
                 window.loadPosts('ilosa_posts', 'ilosaFeed');
             }
@@ -354,6 +400,8 @@
                 alert("wrong passcode, star.");
             }
         };
+
+        window.restoreStarSession();
 
         (function initStars() {
             var starCanvas = document.getElementById('starfield');
@@ -450,49 +498,74 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        let currentAuthor = localStorage.getItem('star_claimed_name') || "";
-        if (currentAuthor) showPublicStudio(currentAuthor);
+        function activateDiaryFor(name) {
+            window.currentAuthor = name;
+            try {
+                localStorage.setItem('star_claimed_name', name);
+            } catch (e) {}
+            document.getElementById('claimBox').style.display = 'none';
+            document.getElementById('publicStudio').style.display = 'block';
+            document.getElementById('activePenName').innerText = name;
+            window.loadMyDiary(name);
+        }
 
         window.claimStarName = async function() {
             const rawName = document.getElementById('claimNameInput').value.trim();
             const errBox = document.getElementById('claimError');
+            errBox.innerText = "";
             if (!rawName) return;
 
             const cleanKey = rawName.toLowerCase();
-            if (cleanKey === 'anonymous') {
-                showPublicStudio('Anonymous');
-                return;
-            }
 
             try {
                 const nameRef = doc(db, "claimed_names", cleanKey);
                 const snap = await getDoc(nameRef);
 
                 if (snap.exists()) {
-                    errBox.innerText = "the name is already taken, sorry star!";
+                    errBox.innerText = "the name is already taken, sorry star! (if this is your name, enter it in the box below.)";
                 } else {
                     await setDoc(nameRef, { originalName: rawName, claimedAt: new Date() });
-                    localStorage.setItem('star_claimed_name', rawName);
-                    errBox.innerText = "";
-                    showPublicStudio(rawName);
+                    activateDiaryFor(rawName);
                 }
             } catch (e) {
-                errBox.innerText = "could not reach firestore. check that firestore database and rules are enabled.";
+                errBox.innerText = "could not reach firestore. check your internet connection.";
             }
         };
 
-        function showPublicStudio(name) {
-            currentAuthor = name;
-            document.getElementById('claimBox').style.display = 'none';
-            document.getElementById('publicStudio').style.display = 'block';
-            document.getElementById('activePenName').innerText = name;
-        }
+        window.enterStarName = async function() {
+            const rawName = document.getElementById('enterNameInput').value.trim();
+            const errBox = document.getElementById('enterError');
+            errBox.innerText = "";
+            if (!rawName) return;
 
-        window.switchUser = function() {
-            localStorage.removeItem('star_claimed_name');
+            const cleanKey = rawName.toLowerCase();
+
+            try {
+                const nameRef = doc(db, "claimed_names", cleanKey);
+                const snap = await getDoc(nameRef);
+
+                if (snap.exists()) {
+                    const savedOriginal = snap.data().originalName || rawName;
+                    activateDiaryFor(savedOriginal);
+                } else {
+                    errBox.innerText = "no star found with that name yet—claim it in the box above!";
+                }
+            } catch (e) {
+                errBox.innerText = "could not reach firestore. check your internet connection.";
+            }
+        };
+
+        window.changeStarAccount = function() {
+            window.currentAuthor = "";
+            try {
+                localStorage.removeItem('star_claimed_name');
+            } catch (e) {}
             document.getElementById('publicStudio').style.display = 'none';
             document.getElementById('claimBox').style.display = 'block';
             document.getElementById('claimNameInput').value = '';
+            document.getElementById('enterNameInput').value = '';
+            document.getElementById('claimError').innerText = '';
+            document.getElementById('enterError').innerText = '';
         };
 
         function setupPad(id) {
@@ -564,6 +637,11 @@
 
         window.publishPost = async function(type) {
             const isIlosa = type === 'ilosa';
+            if (!isIlosa && !window.currentAuthor) {
+                alert("please claim or enter your star name first.");
+                return;
+            }
+
             const title = document.getElementById(isIlosa ? 'ilosaTitle' : 'pubTitle').value.trim();
             const text = document.getElementById(isIlosa ? 'ilosaText' : 'pubText').value.trim();
             const dedicatedFor = document.getElementById(isIlosa ? 'ilosaFor' : 'pubFor').value.trim();
@@ -581,7 +659,7 @@
                 const colName = isIlosa ? 'ilosa_posts' : 'stranger_posts';
 
                 await addDoc(collection(db, colName), {
-                    author: isIlosa ? "ilosa" : (currentAuthor || "Anonymous"),
+                    author: isIlosa ? "ilosa" : window.currentAuthor,
                     title: title || "untitled",
                     forWho: dedicatedFor,
                     dateStr: customDate || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
@@ -602,15 +680,36 @@
                 if (isIlosa) {
                     window.loadPosts('ilosa_posts', 'ilosaFeed');
                 } else {
-                    alert("posted to stranger's diary!");
-                    window.switchTab('strangers', document.querySelectorAll('.nav-btn')[2]);
+                    alert("posted to your diary & stranger's diary!");
+                    window.loadMyDiary(window.currentAuthor);
                 }
             } catch (e) {
-                alert("could not publish. check firestore database and rules.");
+                alert("could not publish. check your connection and try again.");
             }
         };
 
         let allStrangerPosts = [];
+
+        window.loadMyDiary = async function(authorName) {
+            const container = document.getElementById('myDiaryFeed');
+            if (!container || !authorName) return;
+            container.innerHTML = '<div style="text-align:center; color:#555; font-style:italic;">loading your entries...</div>';
+
+            try {
+                const q = query(collection(db, 'stranger_posts'), orderBy("timestamp", "desc"));
+                const snap = await getDocs(q);
+                const mine = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (data.author && data.author.toLowerCase() === authorName.toLowerCase()) {
+                        mine.push({ id: d.id, col: 'stranger_posts', ...data });
+                    }
+                });
+                renderCards(mine, container);
+            } catch (e) {
+                container.innerHTML = '<div style="text-align:center; color:#777; font-style:italic;">no entries yet.</div>';
+            }
+        };
 
         window.loadPosts = async function(colName, containerId) {
             const container = document.getElementById(containerId);
@@ -625,7 +724,7 @@
                 if (colName === 'stranger_posts') allStrangerPosts = posts;
                 renderCards(posts, container);
             } catch (e) {
-                container.innerHTML = '<div style="text-align:center; color:#777; font-style:italic;">no entries yet (or firestore database not created yet).</div>';
+                container.innerHTML = '<div style="text-align:center; color:#777; font-style:italic;">no entries yet.</div>';
             }
         };
 
@@ -665,7 +764,7 @@
                         <div class="comment-box">
                             <div id="clist-${p.id}">${commentsList}</div>
                             <div style="display:flex; gap:6px; margin-top:8px;">
-                                <input type="text" id="cname-${p.id}" placeholder="name (optional)" style="margin:0; width:35%; font-size:0.85rem; padding:6px;">
+                                <input type="text" id="cname-${p.id}" placeholder="your star name" style="margin:0; width:35%; font-size:0.85rem; padding:6px;">
                                 <input type="text" id="cinput-${p.id}" placeholder="reply..." style="margin:0; width:50%; font-size:0.85rem; padding:6px;">
                                 <button type="button" class="action-btn small-btn" onclick="addComment('${p.col}', '${p.id}')">send</button>
                             </div>
@@ -677,7 +776,7 @@
         }
 
         window.addComment = async function(colName, postId) {
-            const nameVal = document.getElementById(`cname-${postId}`).value.trim() || "Anonymous";
+            const nameVal = document.getElementById(`cname-${postId}`).value.trim() || window.currentAuthor || "star";
             const msgVal = document.getElementById(`cinput-${postId}`).value.trim();
             if (!msgVal) return;
 
@@ -686,6 +785,9 @@
                 comments: arrayUnion({ by: nameVal, msg: msgVal })
             });
 
+            if (document.getElementById('yours').classList.contains('active') && window.currentAuthor) {
+                window.loadMyDiary(window.currentAuthor);
+            }
             window.loadPosts(colName, colName === 'ilosa_posts' ? 'ilosaFeed' : 'strangersFeed');
         };
 
@@ -699,6 +801,10 @@
             );
             renderCards(filtered, document.getElementById('strangersFeed'));
         };
+
+        if (window.currentAuthor) {
+            window.loadMyDiary(window.currentAuthor);
+        }
     </script>
 </body>
 </html>
