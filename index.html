@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cry of a star — by ilosa</title>
+    <title>cry of a star</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body, html {
@@ -12,7 +12,6 @@
             background-color: #030303; color: #dcdcdc;
             overflow-x: hidden;
         }
-        /* Starry Canvas Background */
         #starfield {
             position: fixed; top: 0; left: 0;
             width: 100%; height: 100%; z-index: 1;
@@ -25,19 +24,16 @@
             display: flex; flex-direction: column;
             min-height: 100vh;
         }
-        /* Header */
-        header { text-align: center; margin-bottom: 30px; }
+        header { text-align: center; margin-bottom: 28px; }
         h1 {
             font-size: 1.55rem; font-weight: normal;
             letter-spacing: 1.5px; color: #ffffff;
         }
-        h1 span { font-size: 0.95rem; color: #888; font-style: italic; }
         .sub-caption {
             margin-top: 6px; font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.35);
             font-style: italic; letter-spacing: 0.5px;
         }
-        /* Navigation Tabs */
         nav {
             display: flex; flex-wrap: wrap; justify-content: center;
             gap: 10px; margin-bottom: 35px;
@@ -54,12 +50,10 @@
             color: #fff; border-color: rgba(255, 255, 255, 0.45);
             background: rgba(255, 255, 255, 0.05);
         }
-        /* Sections */
-        .page-section { display: none; animation: fadeIn 0.4s ease; }
+        .page-section { display: none; animation: fadeIn 0.35s ease; }
         .page-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* Home About Us Small Caps */
         .about-box {
             text-align: center; line-height: 2;
             font-size: 0.95rem; color: #bbb;
@@ -71,7 +65,6 @@
             margin-bottom: 15px; display: block;
         }
 
-        /* Forms & Writing Studios */
         .studio-box {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -93,8 +86,7 @@
         }
         .row-inputs { display: flex; gap: 10px; flex-wrap: wrap; }
         .row-inputs input { flex: 1; min-width: 140px; }
-        
-        /* Doodle Pad & Photo Upload */
+
         .tool-label {
             display: block; font-size: 0.85rem; color: #777;
             margin-bottom: 6px; font-style: italic;
@@ -120,7 +112,6 @@
         .action-btn:hover { background: rgba(255, 255, 255, 0.15); }
         .small-btn { padding: 4px 10px; font-size: 0.8rem; color: #999; }
 
-        /* Search Bar */
         .search-bar {
             width: 100%; background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -129,7 +120,6 @@
             margin-bottom: 25px;
         }
 
-        /* Post Cards */
         .post-card {
             background: rgba(255, 255, 255, 0.015);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -153,7 +143,6 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Comments */
         .comments-area {
             border-top: 1px solid rgba(255, 255, 255, 0.06);
             padding-top: 12px; margin-top: 10px;
@@ -172,19 +161,26 @@
         }
         .comment-item span { color: #666; font-style: italic; }
 
-        /* Footer */
         footer {
-            margin-top: auto; padding-top: 40px; text-align: center;
+            margin-top: auto; padding-top: 36px; text-align: center;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
             font-size: 0.85rem; color: #666;
         }
-        .footer-links {
-            display: flex; justify-content: center; gap: 20px; margin-bottom: 10px;
+        .social-icons {
+            display: flex; justify-content: center; align-items: center;
+            gap: 22px; margin-bottom: 12px;
         }
-        .footer-links a {
-            color: #888; text-decoration: none; transition: 0.3s;
+        .social-icons a {
+            color: #ffffff; opacity: 0.85;
+            display: inline-flex; align-items: center; justify-content: center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
-        .footer-links a:hover { color: #fff; }
+        .social-icons a:hover {
+            opacity: 1; transform: translateY(-2px);
+        }
+        .social-icons svg {
+            width: 18px; height: 18px; fill: currentColor;
+        }
         .secret-lock { cursor: pointer; color: #444; font-size: 0.75rem; }
     </style>
 </head>
@@ -194,15 +190,15 @@
 
     <div class="wrapper">
         <header>
-            <h1>cry of a star <span>by ilosa</span></h1>
+            <h1>cry of a star</h1>
             <div class="sub-caption">do you like stars?</div>
         </header>
 
         <nav>
-            <button class="nav-btn active" onclick="switchTab('home', this)">home</button>
-            <button class="nav-btn" onclick="switchTab('ilosa', this)">cry of a star</button>
-            <button class="nav-btn" onclick="switchTab('strangers', this)">stranger's diary</button>
-            <button class="nav-btn" onclick="switchTab('yours', this)">your diary</button>
+            <button type="button" class="nav-btn active" onclick="switchTab('home', this)">home</button>
+            <button type="button" class="nav-btn" onclick="switchTab('ilosa', this)">cry of a star</button>
+            <button type="button" class="nav-btn" onclick="switchTab('strangers', this)">stranger's diary</button>
+            <button type="button" class="nav-btn" onclick="switchTab('yours', this)">your diary</button>
         </nav>
 
         <!-- 1. HOME PAGE -->
@@ -221,21 +217,21 @@
             </div>
         </section>
 
-        <!-- 2. CRY OF A STAR (ILOSA'S PRIVATE SPACE) -->
+        <!-- 2. CRY OF A STAR (PRIVATE SPACE) -->
         <section id="ilosa" class="page-section">
             <div style="text-align:right; margin-bottom:15px;">
-                <span class="secret-lock" onclick="unlockIlosa()">[ilosa's key]</span>
+                <span class="secret-lock" onclick="unlockIlosa()">[secret key]</span>
             </div>
 
             <div id="ilosaStudio" class="studio-box" style="display:none;">
-                <h3>write into the cosmos, ilosa...</h3>
+                <h3>write into the cosmos...</h3>
                 <input type="text" id="ilosaTitle" placeholder="title of the thought">
                 <div class="row-inputs">
                     <input type="text" id="ilosaFor" placeholder="for: (optional dedication)">
                     <input type="text" id="ilosaDate" placeholder="date (optional, e.g. dec 4, 2026)">
                 </div>
                 <textarea id="ilosaText" rows="6" placeholder="write freely without limits..."></textarea>
-                
+
                 <label class="tool-label">optional picture:</label>
                 <input type="file" id="ilosaPhoto" accept="image/*" style="font-size:0.85rem; color:#888; margin-bottom:12px;">
 
@@ -246,7 +242,7 @@
                         <button type="button" class="action-btn small-btn" onclick="clearPad('ilosaCanvas')">clear doodle</button>
                     </div>
                 </div>
-                <button class="action-btn" onclick="publishPost('ilosa')">publish to cry of a star</button>
+                <button type="button" class="action-btn" onclick="publishPost('ilosa')">publish to cry of a star</button>
             </div>
 
             <div id="ilosaFeed"></div>
@@ -260,7 +256,6 @@
 
         <!-- 4. YOUR DIARY (CLAIM NAME & WRITE) -->
         <section id="yours" class="page-section">
-            <!-- Step 1: Claim Name -->
             <div id="claimBox" class="studio-box">
                 <h3>step 1: claim your star name</h3>
                 <p style="font-size:0.85rem; color:#777; margin-bottom:12px; font-style:italic;">
@@ -268,13 +263,12 @@
                 </p>
                 <input type="text" id="claimNameInput" placeholder="enter a unique name...">
                 <div id="claimError" style="color:#d97777; font-size:0.85rem; margin-bottom:10px; font-style:italic;"></div>
-                <button class="action-btn" onclick="claimStarName()">claim name</button>
+                <button type="button" class="action-btn" onclick="claimStarName()">claim name</button>
             </div>
 
-            <!-- Step 2: Public Writing Studio -->
             <div id="publicStudio" class="studio-box" style="display:none;">
-                <h3>writing as: <span id="activePenName" style="color:#bbb;"></span> 
-                    <button class="action-btn small-btn" style="float:right;" onclick="switchUser()">switch / anonymous</button>
+                <h3>writing as: <span id="activePenName" style="color:#bbb;"></span>
+                    <button type="button" class="action-btn small-btn" style="float:right;" onclick="switchUser()">switch / anonymous</button>
                 </h3>
                 <input type="text" id="pubTitle" placeholder="title of the thought">
                 <div class="row-inputs">
@@ -293,67 +287,67 @@
                         <button type="button" class="action-btn small-btn" onclick="clearPad('pubCanvas')">clear doodle</button>
                     </div>
                 </div>
-                <button class="action-btn" onclick="publishPost('public')">post to stranger's diary</button>
+                <button type="button" class="action-btn" onclick="publishPost('public')">post to stranger's diary</button>
             </div>
         </section>
 
         <footer>
-            <div class="footer-links">
-                <a href="https://instagram.com/starilosa" target="_blank">instagram</a>
-                <a href="https://youtube.com/@starilosa" target="_blank">youtube</a>
-                <a href="mailto:ilosayzolo@gmail.com">email</a>
+            <div class="social-icons">
+                <!-- Instagram @starilosa -->
+                <a href="https://instagram.com/starilosa" target="_blank" rel="noopener noreferrer" aria-label="Instagram @starilosa" title="Instagram @starilosa">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+
+                <!-- YouTube @starilosa -->
+                <a href="https://youtube.com/@starilosa" target="_blank" rel="noopener noreferrer" aria-label="YouTube @starilosa" title="YouTube @starilosa">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+
+                <!-- Pinterest @starilosa -->
+                <a href="https://pinterest.com/starilosa" target="_blank" rel="noopener noreferrer" aria-label="Pinterest @starilosa" title="Pinterest @starilosa">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:ilosayzolo@gmail.com" aria-label="Email ilosayzolo@gmail.com" title="Email ilosayzolo@gmail.com">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
             </div>
-            <div>cry of a star — by ilosa</div>
+            <div>cry of a star</div>
         </footer>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, query, orderBy, arrayUnion, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-        // ==========================================
-        // PASTE YOUR NEW FIREBASE CONFIG HERE:
-       
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDZ8CWTDH56Oohwrbaz8GRAYyfVrTD_uVQ",
-  authDomain: "cry-of-a-star.firebaseapp.com",
-  projectId: "cry-of-a-star",
-  storageBucket: "cry-of-a-star.firebasestorage.app",
-  messagingSenderId: "326140424078",
-  appId: "1:326140424078:web:61d2edb65f49f13b033edf",
-  measurementId: "G-P3NYN6XQZR"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-        };
-        // ==========================================
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        // --- TAB NAVIGATION ---
+    <!-- Immediate UI + Starfield Script (runs independently of Firebase) -->
+    <script>
         window.switchTab = function(tabId, btn) {
-            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-            if (tabId === 'ilosa') loadPosts('ilosa_posts', 'ilosaFeed');
-            if (tabId === 'strangers') loadPosts('stranger_posts', 'strangersFeed');
+            document.querySelectorAll('.page-section').forEach(function(s) {
+                s.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(function(b) {
+                b.classList.remove('active');
+            });
+            var targetSection = document.getElementById(tabId);
+            if (targetSection) targetSection.classList.add('active');
+            if (btn) btn.classList.add('active');
+
+            if (tabId === 'ilosa' && typeof window.loadPosts === 'function') {
+                window.loadPosts('ilosa_posts', 'ilosaFeed');
+            }
+            if (tabId === 'strangers' && typeof window.loadPosts === 'function') {
+                window.loadPosts('stranger_posts', 'strangersFeed');
+            }
         };
 
-        // --- ILOSA SECRET UNLOCK ---
         window.unlockIlosa = function() {
-            const code = prompt("enter ilosa's secret passcode:");
+            var code = prompt("enter secret passcode:");
             if (code === "azm8146") {
                 document.getElementById('ilosaStudio').style.display = 'block';
             } else if (code !== null) {
@@ -361,7 +355,101 @@ const analytics = getAnalytics(app);
             }
         };
 
-        // --- CLAIM NAME LOGIC ---
+        (function initStars() {
+            var starCanvas = document.getElementById('starfield');
+            var sCtx = starCanvas.getContext('2d');
+            var stars = [];
+            var shootingStars = [];
+
+            function resizeStars() {
+                starCanvas.width = window.innerWidth;
+                starCanvas.height = window.innerHeight;
+                stars = Array.from({ length: 110 }, function() {
+                    return {
+                        x: Math.random() * starCanvas.width,
+                        y: Math.random() * starCanvas.height,
+                        r: Math.random() * 1.3 + 0.2,
+                        vx: (Math.random() - 0.5) * 0.15,
+                        vy: (Math.random() - 0.5) * 0.15,
+                        alpha: Math.random()
+                    };
+                });
+            }
+
+            window.addEventListener('resize', resizeStars);
+            resizeStars();
+
+            function animateStars() {
+                sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+
+                stars.forEach(function(s) {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    if (s.x < 0) s.x = starCanvas.width;
+                    if (s.x > starCanvas.width) s.x = 0;
+                    if (s.y < 0) s.y = starCanvas.height;
+                    if (s.y > starCanvas.height) s.y = 0;
+
+                    sCtx.beginPath();
+                    sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    var twinkle = 0.2 + Math.abs(Math.sin(Date.now() * 0.001 + s.alpha * 10)) * 0.6;
+                    sCtx.fillStyle = 'rgba(255, 255, 255, ' + twinkle + ')';
+                    sCtx.fill();
+                });
+
+                if (Math.random() < 0.008) {
+                    shootingStars.push({
+                        x: Math.random() * starCanvas.width,
+                        y: Math.random() * (starCanvas.height * 0.5),
+                        len: Math.random() * 60 + 30,
+                        speed: Math.random() * 6 + 4,
+                        opacity: 1
+                    });
+                }
+
+                for (var i = shootingStars.length - 1; i >= 0; i--) {
+                    var ss = shootingStars[i];
+                    ss.x += ss.speed;
+                    ss.y += ss.speed * 0.6;
+                    ss.opacity -= 0.02;
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(ss.x, ss.y);
+                    sCtx.lineTo(ss.x - ss.len, ss.y - ss.len * 0.6);
+                    sCtx.strokeStyle = 'rgba(255, 255, 255, ' + ss.opacity + ')';
+                    sCtx.lineWidth = 1;
+                    sCtx.stroke();
+
+                    if (ss.opacity <= 0) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animateStars);
+            }
+
+            animateStars();
+        })();
+    </script>
+
+    <!-- Firebase Firestore Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, query, orderBy, arrayUnion, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDZ8CWTDH56Oohwrbaz8GRAYyfVrTD_uVQ",
+            authDomain: "cry-of-a-star.firebaseapp.com",
+            projectId: "cry-of-a-star",
+            storageBucket: "cry-of-a-star.firebasestorage.app",
+            messagingSenderId: "326140424078",
+            appId: "1:326140424078:web:61d2edb65f49f13b033edf",
+            measurementId: "G-P3NYN6XQZR"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
         let currentAuthor = localStorage.getItem('star_claimed_name') || "";
         if (currentAuthor) showPublicStudio(currentAuthor);
 
@@ -376,16 +464,20 @@ const analytics = getAnalytics(app);
                 return;
             }
 
-            const nameRef = doc(db, "claimed_names", cleanKey);
-            const snap = await getDoc(nameRef);
+            try {
+                const nameRef = doc(db, "claimed_names", cleanKey);
+                const snap = await getDoc(nameRef);
 
-            if (snap.exists()) {
-                errBox.innerText = "the name is already taken, sorry star!";
-            } else {
-                await setDoc(nameRef, { originalName: rawName, claimedAt: new Date() });
-                localStorage.setItem('star_claimed_name', rawName);
-                errBox.innerText = "";
-                showPublicStudio(rawName);
+                if (snap.exists()) {
+                    errBox.innerText = "the name is already taken, sorry star!";
+                } else {
+                    await setDoc(nameRef, { originalName: rawName, claimedAt: new Date() });
+                    localStorage.setItem('star_claimed_name', rawName);
+                    errBox.innerText = "";
+                    showPublicStudio(rawName);
+                }
+            } catch (e) {
+                errBox.innerText = "could not reach firestore. check that firestore database and rules are enabled.";
             }
         };
 
@@ -403,12 +495,13 @@ const analytics = getAnalytics(app);
             document.getElementById('claimNameInput').value = '';
         };
 
-        // --- DOODLE PADS ---
         function setupPad(id) {
             const canvas = document.getElementById(id);
             const ctx = canvas.getContext('2d');
             let drawing = false;
-            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5;
+            ctx.lineCap = 'round';
 
             const getPos = (e) => {
                 const r = canvas.getBoundingClientRect();
@@ -420,17 +513,21 @@ const analytics = getAnalytics(app);
                 };
             };
 
-            const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); if(e.touches) e.preventDefault(); };
-            const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); if(e.touches) e.preventDefault(); };
+            const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); if (e.touches) e.preventDefault(); };
+            const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); if (e.touches) e.preventDefault(); };
             const end = () => { drawing = false; };
 
-            canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); canvas.addEventListener('mouseup', end);
-            canvas.addEventListener('touchstart', start); canvas.addEventListener('touchmove', move); canvas.addEventListener('touchend', end);
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            canvas.addEventListener('mouseup', end);
+            canvas.addEventListener('touchstart', start);
+            canvas.addEventListener('touchmove', move);
+            canvas.addEventListener('touchend', end);
         }
         setupPad('ilosaCanvas');
         setupPad('pubCanvas');
 
-        window.clearPad = (id) => {
+        window.clearPad = function(id) {
             const c = document.getElementById(id);
             c.getContext('2d').clearRect(0, 0, c.width, c.height);
         };
@@ -438,11 +535,11 @@ const analytics = getAnalytics(app);
         function getDoodleData(id) {
             const c = document.getElementById(id);
             const blank = document.createElement('canvas');
-            blank.width = c.width; blank.height = c.height;
+            blank.width = c.width;
+            blank.height = c.height;
             return c.toDataURL() === blank.toDataURL() ? "" : c.toDataURL();
         }
 
-        // --- IMAGE COMPRESSION (SO IT FITS FREE FIRESTORE) ---
         function compressImage(file) {
             return new Promise((resolve) => {
                 if (!file) return resolve("");
@@ -465,7 +562,6 @@ const analytics = getAnalytics(app);
             });
         }
 
-        // --- PUBLISH POST ---
         window.publishPost = async function(type) {
             const isIlosa = type === 'ilosa';
             const title = document.getElementById(isIlosa ? 'ilosaTitle' : 'pubTitle').value.trim();
@@ -480,52 +576,58 @@ const analytics = getAnalytics(app);
                 return;
             }
 
-            const photoData = await compressImage(photoFile);
-            const colName = isIlosa ? 'ilosa_posts' : 'stranger_posts';
+            try {
+                const photoData = await compressImage(photoFile);
+                const colName = isIlosa ? 'ilosa_posts' : 'stranger_posts';
 
-            await addDoc(collection(db, colName), {
-                author: isIlosa ? "ilosa" : (currentAuthor || "Anonymous"),
-                title: title || "untitled",
-                forWho: dedicatedFor,
-                dateStr: customDate || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                text: text,
-                photo: photoData,
-                doodle: doodleData,
-                comments: [],
-                timestamp: new Date()
-            });
+                await addDoc(collection(db, colName), {
+                    author: isIlosa ? "ilosa" : (currentAuthor || "Anonymous"),
+                    title: title || "untitled",
+                    forWho: dedicatedFor,
+                    dateStr: customDate || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    text: text,
+                    photo: photoData,
+                    doodle: doodleData,
+                    comments: [],
+                    timestamp: new Date()
+                });
 
-            // Reset fields
-            document.getElementById(isIlosa ? 'ilosaTitle' : 'pubTitle').value = '';
-            document.getElementById(isIlosa ? 'ilosaText' : 'pubText').value = '';
-            document.getElementById(isIlosa ? 'ilosaFor' : 'pubFor').value = '';
-            document.getElementById(isIlosa ? 'ilosaDate' : 'pubDate').value = '';
-            document.getElementById(isIlosa ? 'ilosaPhoto' : 'pubPhoto').value = '';
-            clearPad(isIlosa ? 'ilosaCanvas' : 'pubCanvas');
+                document.getElementById(isIlosa ? 'ilosaTitle' : 'pubTitle').value = '';
+                document.getElementById(isIlosa ? 'ilosaText' : 'pubText').value = '';
+                document.getElementById(isIlosa ? 'ilosaFor' : 'pubFor').value = '';
+                document.getElementById(isIlosa ? 'ilosaDate' : 'pubDate').value = '';
+                document.getElementById(isIlosa ? 'ilosaPhoto' : 'pubPhoto').value = '';
+                clearPad(isIlosa ? 'ilosaCanvas' : 'pubCanvas');
 
-            if (isIlosa) {
-                loadPosts('ilosa_posts', 'ilosaFeed');
-            } else {
-                alert("posted to stranger's diary!");
-                switchTab('strangers', document.querySelectorAll('.nav-btn')[2]);
+                if (isIlosa) {
+                    window.loadPosts('ilosa_posts', 'ilosaFeed');
+                } else {
+                    alert("posted to stranger's diary!");
+                    window.switchTab('strangers', document.querySelectorAll('.nav-btn')[2]);
+                }
+            } catch (e) {
+                alert("could not publish. check firestore database and rules.");
             }
         };
 
-        // --- LOAD & RENDER POSTS ---
         let allStrangerPosts = [];
 
-        async function loadPosts(colName, containerId) {
+        window.loadPosts = async function(colName, containerId) {
             const container = document.getElementById(containerId);
             container.innerHTML = '<div style="text-align:center; color:#555; font-style:italic;">listening to the stars...</div>';
 
-            const q = query(collection(db, colName), orderBy("timestamp", "desc"));
-            const snap = await getDocs(q);
-            const posts = [];
-            snap.forEach(d => posts.push({ id: d.id, col: colName, ...d.data() }));
+            try {
+                const q = query(collection(db, colName), orderBy("timestamp", "desc"));
+                const snap = await getDocs(q);
+                const posts = [];
+                snap.forEach(d => posts.push({ id: d.id, col: colName, ...d.data() }));
 
-            if (colName === 'stranger_posts') allStrangerPosts = posts;
-            renderCards(posts, container);
-        }
+                if (colName === 'stranger_posts') allStrangerPosts = posts;
+                renderCards(posts, container);
+            } catch (e) {
+                container.innerHTML = '<div style="text-align:center; color:#777; font-style:italic;">no entries yet (or firestore database not created yet).</div>';
+            }
+        };
 
         function renderCards(posts, container) {
             container.innerHTML = '';
@@ -542,7 +644,7 @@ const analytics = getAnalytics(app);
                 const photoHtml = p.photo ? `<img src="${p.photo}" class="post-media">` : '';
                 const doodleHtml = p.doodle ? `<img src="${p.doodle}" class="post-media" style="background:#0a0a0a;">` : '';
 
-                const commentsList = (p.comments || []).map(c => 
+                const commentsList = (p.comments || []).map(c =>
                     `<div class="comment-item"><span>${c.by}:</span> ${c.msg}</div>`
                 ).join('');
 
@@ -557,7 +659,7 @@ const analytics = getAnalytics(app);
                     ${photoHtml}
                     ${doodleHtml}
                     <div class="comments-area">
-                        <button class="comment-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+                        <button type="button" class="comment-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
                             comments (${(p.comments || []).length})
                         </button>
                         <div class="comment-box">
@@ -565,7 +667,7 @@ const analytics = getAnalytics(app);
                             <div style="display:flex; gap:6px; margin-top:8px;">
                                 <input type="text" id="cname-${p.id}" placeholder="name (optional)" style="margin:0; width:35%; font-size:0.85rem; padding:6px;">
                                 <input type="text" id="cinput-${p.id}" placeholder="reply..." style="margin:0; width:50%; font-size:0.85rem; padding:6px;">
-                                <button class="action-btn small-btn" onclick="addComment('${p.col}', '${p.id}')">send</button>
+                                <button type="button" class="action-btn small-btn" onclick="addComment('${p.col}', '${p.id}')">send</button>
                             </div>
                         </div>
                     </div>
@@ -584,12 +686,12 @@ const analytics = getAnalytics(app);
                 comments: arrayUnion({ by: nameVal, msg: msgVal })
             });
 
-            loadPosts(colName, colName === 'ilosa_posts' ? 'ilosaFeed' : 'strangersFeed');
+            window.loadPosts(colName, colName === 'ilosa_posts' ? 'ilosaFeed' : 'strangersFeed');
         };
 
         window.filterStrangers = function() {
             const term = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = allStrangerPosts.filter(p => 
+            const filtered = allStrangerPosts.filter(p =>
                 (p.title && p.title.toLowerCase().includes(term)) ||
                 (p.text && p.text.toLowerCase().includes(term)) ||
                 (p.author && p.author.toLowerCase().includes(term)) ||
@@ -597,69 +699,6 @@ const analytics = getAnalytics(app);
             );
             renderCards(filtered, document.getElementById('strangersFeed'));
         };
-
-        // --- ANIMATED STARFIELD + SHOOTING STARS ---
-        const starCanvas = document.getElementById('starfield');
-        const sCtx = starCanvas.getContext('2d');
-        let stars = [], shootingStars = [];
-
-        function resizeStars() {
-            starCanvas.width = window.innerWidth;
-            starCanvas.height = window.innerHeight;
-            stars = Array.from({ length: 110 }, () => ({
-                x: Math.random() * starCanvas.width,
-                y: Math.random() * starCanvas.height,
-                r: Math.random() * 1.3 + 0.2,
-                vx: (Math.random() - 0.5) * 0.15,
-                vy: (Math.random() - 0.5) * 0.15,
-                alpha: Math.random()
-            }));
-        }
-        window.addEventListener('resize', resizeStars);
-        resizeStars();
-
-        function animateStars() {
-            sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
-            
-            // Twinkling drifting stars
-            stars.forEach(s => {
-                s.x += s.vx; s.y += s.vy;
-                if (s.x < 0) s.x = starCanvas.width;
-                if (s.x > starCanvas.width) s.x = 0;
-                if (s.y < 0) s.y = starCanvas.height;
-                if (s.y > starCanvas.height) s.y = 0;
-
-                sCtx.beginPath();
-                sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                sCtx.fillStyle = `rgba(255, 255, 255, ${0.2 + Math.abs(Math.sin(Date.now() * 0.001 + s.alpha * 10)) * 0.6})`;
-                sCtx.fill();
-            });
-
-            // Occasional shooting star
-            if (Math.random() < 0.008) {
-                shootingStars.push({
-                    x: Math.random() * starCanvas.width,
-                    y: Math.random() * (starCanvas.height * 0.5),
-                    len: Math.random() * 60 + 30,
-                    speed: Math.random() * 6 + 4,
-                    opacity: 1
-                });
-            }
-
-            shootingStars.forEach((ss, idx) => {
-                ss.x += ss.speed; ss.y += ss.speed * 0.6; ss.opacity -= 0.02;
-                sCtx.beginPath();
-                sCtx.moveTo(ss.x, ss.y);
-                sCtx.lineTo(ss.x - ss.len, ss.y - ss.len * 0.6);
-                sCtx.strokeStyle = `rgba(255, 255, 255, ${ss.opacity})`;
-                sCtx.lineWidth = 1;
-                sCtx.stroke();
-                if (ss.opacity <= 0) shootingStars.splice(idx, 1);
-            });
-
-            requestAnimationFrame(animateStars);
-        }
-        animateStars();
     </script>
 </body>
 </html>
